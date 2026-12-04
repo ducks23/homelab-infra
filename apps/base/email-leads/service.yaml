@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: email-leads
+spec:
+  selector:
+    app: email-leads
+  ports:
+    - port: 80
+      targetPort: 3000

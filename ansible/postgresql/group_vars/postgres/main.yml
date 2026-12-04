@@ -13,8 +13,9 @@ postgresql_hba_entries:
   - { type: host, database: easycabinets, user: easycabinets, address: 192.168.1.0/24 }
   - { type: host, database: workbench, user: workbench, address: 192.168.1.0/24 }
   - { type: host, database: patchwork, user: patchwork, address: 192.168.1.0/24 }
+  - { type: host, database: email_leads, user: email_leads, address: 192.168.1.0/24 }
 
-# Roles and databases to create (easycabinets = the EasyCabinets app, workbench = the Workbench planner, patchwork = Patchwork Planner). Passwords come from 1Password, see secrets.yml.
+# Roles and databases to create (easycabinets = the EasyCabinets app, workbench = the Workbench planner, patchwork = Patchwork Planner, email_leads = the lead curator). Passwords come from 1Password, see secrets.yml.
 postgresql_users:
   - name: easycabinets
     password: "{{ vault_postgresql_easycabinets_password }}"
@@ -22,6 +23,8 @@ postgresql_users:
     password: "{{ vault_postgresql_workbench_password }}"
   - name: patchwork
     password: "{{ vault_postgresql_patchwork_password }}"
+  - name: email_leads
+    password: "{{ vault_postgresql_email_leads_password }}"
 
 postgresql_databases:
   - name: easycabinets  # EasyCabinets (~/Documents/easycabinets), used by the dev k3s cluster
@@ -30,3 +33,5 @@ postgresql_databases:
     owner: workbench
   - name: patchwork  # Patchwork Planner (~/Documents/patchwork-planner), used by the dev k3s cluster
     owner: patchwork
+  - name: email_leads  # Lead curator (~/Documents/email_leads/web), used by the dev k3s cluster and `npm run send`
+    owner: email_leads

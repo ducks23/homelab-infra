@@ -1,0 +1,11 @@
+# Lead curator (github.com/ducks23/email_leads, web/): curates outreach leads and tracks
+# follow-ups. Its CI pushes images; the tag and per-cluster settings are in ../../<env>/email-leads.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: email-leads
+resources:
+  - namespace.yaml
+  - deployment.yaml
+  - service.yaml
+  - ingress.yaml
+  - ghcr-pull.yaml

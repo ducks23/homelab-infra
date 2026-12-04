@@ -1,0 +1,17 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: email-leads
+resources:
+  - ../../base/email-leads
+  - env-secret.yaml
+patches:
+  - target:
+      kind: Ingress
+      name: email-leads
+    patch: |-
+      - op: replace
+        path: /spec/rules/0/host
+        value: email-leads.dev.naboo.party
+images:
+  - name: ghcr.io/ducks23/email-leads
+    newTag: "20261204163737" # {"$imagepolicy": "flux-system:email-leads-dev:tag"}

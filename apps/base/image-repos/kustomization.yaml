@@ -10,3 +10,4 @@ resources:
   - workbench.yaml
   - patchwork.yaml
   - bible-app.yaml
+  - email-leads.yaml
