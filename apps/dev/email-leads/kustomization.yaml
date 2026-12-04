@@ -14,4 +14,4 @@ patches:
         value: email-leads.dev.naboo.party
 images:
   - name: ghcr.io/ducks23/email-leads
-    newTag: "PENDING" # {"$imagepolicy": "flux-system:email-leads-dev:tag"}
+    newTag: "20261204163737" # {"$imagepolicy": "flux-system:email-leads-dev:tag"}
