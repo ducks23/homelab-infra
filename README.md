@@ -10,7 +10,7 @@ Infrastructure and apps for a Proxmox-based homelab.
 | `ansible/monitoring/`  | Ansible: Prometheus, Grafana, Loki and email alerts on the `monitoring` VM, node_exporter on the others |
 | `clusters/`    | Flux: the entry point for each cluster (`dev`, `prod`), see below       |
 | `infrastructure/` | Flux: cert-manager + Let's Encrypt (`configs/tls`), External Secrets, Alloy for monitoring |
-| `apps/`        | Flux: EasyCabinets, Workbench, and Patchwork Planner and bible_app (dev only), `base/` plus a `dev/` overlay each |
+| `apps/`        | Flux: EasyCabinets, Workbench, Patchwork Planner, bible_app and the email-leads lead curator (dev only), `base/` plus a `dev/` overlay each |
 | `scripts/`     | `flux-bootstrap.sh`: installs Flux in a cluster                         |
 
 Each directory has its own README with the details.
@@ -118,6 +118,8 @@ homelab vault. Item titles and field labels must match exactly.
 | `postgres-workbench` | `password` | `workbench` role (Workbench planner) |
 | `workbench` | `password`, `session-secret` | Workbench sign-in password, and a random cookie-signing key (`openssl rand -hex 32`) |
 | `postgres-patchwork` | `password` | `patchwork` role (Patchwork Planner) |
+| `postgres-email-leads` | `password` | `email_leads` role (lead curator) |
+| `email-leads` | `password`, `session-secret` | Lead curator sign-in password, and a random cookie-signing key (`openssl rand -hex 32`) |
 | `patchwork` | `password`, `secret-key` | Patchwork Planner sign-in password, and Django's `SECRET_KEY` (`openssl rand -hex 32`) |
 | `alertmanager-smtp` | `password` | Gmail app password that alert emails are sent with |
 | `grafana` | `admin-password` | Grafana `admin` password |
