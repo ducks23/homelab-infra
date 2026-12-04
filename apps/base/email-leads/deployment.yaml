@@ -67,7 +67,7 @@ spec:
           ports:
             - containerPort: 3000
           envFrom:
-            # DATABASE_URL, APP_PASSWORD, SESSION_SECRET: from 1Password, see
+            # DATABASE_URL, APP_PASSWORD, SESSION_SECRET, SMTP_*: from 1Password, see
             # apps/dev/email-leads/env-secret.yaml.
             - secretRef:
                 name: email-leads-env

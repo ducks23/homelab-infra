@@ -120,6 +120,7 @@ homelab vault. Item titles and field labels must match exactly.
 | `postgres-patchwork` | `password` | `patchwork` role (Patchwork Planner) |
 | `postgres-email-leads` | `password` | `email_leads` role (lead curator) |
 | `email-leads` | `password`, `session-secret` | Lead curator sign-in password, and a random cookie-signing key (`openssl rand -hex 32`) |
+| `email-leads-smtp` | `username`, `password` | Mailbox the lead curator sends outreach from (Gmail app password) |
 | `patchwork` | `password`, `secret-key` | Patchwork Planner sign-in password, and Django's `SECRET_KEY` (`openssl rand -hex 32`) |
 | `alertmanager-smtp` | `password` | Gmail app password that alert emails are sent with |
 | `grafana` | `admin-password` | Grafana `admin` password |
